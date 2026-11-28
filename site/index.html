@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump Space Field Reference — Status Effects, Damage &amp; Weapons</title>
+<meta name="description" content="A fast, searchable Jump Space reference: all 8 status effects, how they stack and interact, damage rules, on-foot and ship weapons, enemies and modules.">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Jump Space Field Reference">
+<meta property="og:description" content="Status effects, damage rules, weapons and ship systems — in one searchable page.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a12'/%3E%3Cpath d='M14 40 32 14l18 26-18 10z' fill='none' stroke='%2348d7ff' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='45' r='3.5' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Jump Space Field Reference, back to top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 31 24 8l16 23-16 9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="24" cy="35" r="2.6" fill="var(--amber)"/>
+      </svg>
+      <span class="brand-text"><strong>JUMP SPACE</strong><small>FIELD REFERENCE</small></span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#damage">Damage</a>
+      <a href="#status">Statuses</a>
+      <a href="#combos">Combos</a>
+      <a href="#weapons">Weapons</a>
+      <a href="#ship">Ship</a>
+      <a href="#enemies">Enemies</a>
+      <a href="#modules">Modules</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search statuses, weapons…" autocomplete="off" spellcheck="false" aria-label="Search the reference">
+      <kbd>/</kbd>
+    </div>
+  </div>
+  <div class="search-status" id="search-status" role="status" aria-live="polite"></div>
+</header>
+
+<div class="shell">
+  <aside class="toc" aria-label="Table of contents">
+    <p class="toc-title">Contents</p>
+    <a href="#damage" data-toc>Damage basics</a>
+    <a href="#status" data-toc>Status effects</a>
+    <a href="#combos" data-toc>Combos &amp; interactions</a>
+    <a href="#weapons" data-toc>On-foot weapons</a>
+    <a href="#ship" data-toc>Ship reference</a>
+    <a href="#enemies" data-toc>Enemies &amp; hazards</a>
+    <a href="#modules" data-toc>Module cheat sheet</a>
+    <a href="#faq" data-toc>FAQ &amp; myths</a>
+    <a href="#sources" data-toc>Sources</a>
+  </aside>
+
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="dot"></span> Early Access field notes · verified 28 Nov 2026</p>
+        <h1>Status effects, damage<br>and guns. <span>One page.</span></h1>
+        <p class="lede">Jump Space buries its best mechanics in tooltips. This is the reference I wish existed: what each status actually does, how they stack, what pierces shields, and which modules make them explode.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#status">Status effects</a>
+          <a class="btn" href="#combos">Combos</a>
+          <a class="btn" href="#weapons">Weapons</a>
+          <a class="btn" href="#faq">Quick answers</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>8</dt><dd>status effects</dd></div>
+          <div><dt>1</dt><dd>pierces shields</dd></div>
+          <div><dt>5</dt><dd>can land the kill</dd></div>
+          <div><dt>3</dt><dd>ships</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="callout callout-key">
+      <strong>The 20-second version</strong>
+      <ul>
+        <li><b>Sear</b> is the only damage-over-time effect that pierces shields. Everything else waits until shields are down.</li>
+        <li><b>Corrosion</b> cannot land a killing blow. <b>Sear, Virus, EMP burst, Irradiation</b> and <b>Rupture</b> can.</li>
+        <li><b>Breach</b> amplifies everything and is the only status that noticeably boosts <b>Rupture</b>.</li>
+        <li>Stacking rules are weird: Corrosion stacks damage, Rupture stacks duration, Virus refuses to stack at all.</li>
+      </ul>
+    </div>
+
+    <section id="damage" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">01 · Foundations</p>
+        <h2>How damage actually works</h2>
+        <p class="section-sub">Two health layers, two damage families, and one very important exception.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card searchable">
+          <h3>Shields first, then hull</h3>
+          <p><b>Ships:</b> incoming fire hits the blue segmented <b>shields</b> first. The Shield Component restores shield bars automatically; a destroyed segment must be repaired with a Ship Shield Unit on EVA. While at least one bar is up, fires and similar emergencies don't occur.</p>
+          <p>Once shields are down, shots eat the green <b>hull</b>. At 0 hull, one <b>Core Life</b> is consumed and part of the ship is restored.</p>
+          <p><b>Crew:</b> personal shields absorb damage before health. Downed crew need a revive or the Med-Station.</p>
+          <p class="fine">Hull damage spawns fires, radiation leaks and decompression. Breaches are patched from outside with EVA + repair tool.</p>
+        </article>
+        <article class="card searchable">
+          <h3>Direct vs. status damage</h3>
+          <p><b>Direct</b> is the hit itself: bullets, lasers, melee, explosives. <b>Status</b> is the extra effect applied on hit — damage over time, a stun, or a damage amp.</p>
+          <p>Most statuses are applied by <b>modules</b>, not by the base gun. A weapon's element is whatever its modules say it is.</p>
+          <p class="fine">Modules never show their names in-game. Two different modules can share the same description, so read the numbers.</p>
+        </article>
+        <article class="card searchable">
+          <h3>The shield exception</h3>
+          <p><b>Sear</b> is the only damage-over-time status that damages <b>through shields</b>. Corrosion, Virus, EMP burst, Irradiation and Rupture are all stopped by an active shield.</p>
+          <p>That makes Sear the lazy answer to a shielded target — and the reason Flame Spiders are scarier than they look.</p>
+          <p class="fine">Strip shields with direct damage first, then apply your DoT for full value.</p>
+        </article>
+        <article class="card searchable">
+          <h3>Breach is a multiplier</h3>
+          <p><b>Breach</b> makes the target take more damage from <b>all sources</b>. It does no damage itself.</p>
+          <p>The boost is most visible on direct hits, tiny on most status ticks, and <b>significant on Rupture</b> — the one DoT Breach actually transforms.</p>
+          <p class="fine">Open with Breach, then dump your burst or your Rupture pool.</p>
+        </article>
+        <article class="card searchable">
+          <h3>Crits and Rupture</h3>
+          <p>Rupture snapshots the damage of the hit that procced it. Historically on-foot Rupture ignored crits; since <b>Anniversary Patch 9</b>, chance-based Rupture scales with crit for both on-foot and ship weapons.</p>
+          <p>Shotguns use <b>per-pellet</b> damage, so a point-blank blast makes a very long Rupture — not a high-damage one.</p>
+          <p class="fine">Rupture also scales with on-foot damage buffs, augmentations and artifacts.</p>
+        </article>
+        <article class="card searchable">
+          <h3>“Damage type” is a tag</h3>
+          <p>Ship modules can change a projectile's type to Sear, Corrosion, EMP, Rupture or Radiation. Testing found these <b>do not proc the status by themselves</b>.</p>
+          <p>Their value is synergy: reactor/aux modules that say “+X% Sear/Corrosion/EMP/Radiation/Rupture damage” boost matching weapons — including on-foot status damage.</p>
+          <p class="fine">As of late 2026 this is still evolving. Treat type-change modules as build enablers, not free DoTs.</p>
+        </article>
+      </div>
+
+      <div class="flow" aria-label="Damage flow">
+        <div class="flow-step"><span class="flow-label">Incoming</span><strong>Direct hit</strong></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step flow-shield"><span class="flow-label">Layer 1</span><strong>Shield</strong><small>Blocks all DoTs except Sear</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step flow-hull"><span class="flow-label">Layer 2</span><strong>Hull / Health</strong><small>Statuses and direct damage land here</small></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step flow-core"><span class="flow-label">Ship only</span><strong>Core Lives</strong><small>Run-ending loss condition</small></div>
+      </div>
+    </section>
+
+    <section id="status" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">02 · The eight</p>
+        <h2>Status effects</h2>
+        <p class="section-sub">There are exactly eight. Each has its own stacking law, shield interaction and preferred weapon speed.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table sortable quick-table">
+          <caption class="sr-only">Quick comparison of all eight status effects</caption>
+          <thead>
+            <tr>
+              <th class="sort">Status</th>
+              <th>Role</th>
+              <th>Stacks?</th>
+              <th>Through shields?</th>
+              <th>Can kill?</th>
+              <th class="sort">Best against</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable"><td><span class="status-dot sear"></span><b>Sear</b></td><td>Fire DoT</td><td>No — refresh only</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Shielded targets, low-HP chaff</td></tr>
+            <tr class="searchable"><td><span class="status-dot corrosion"></span><b>Corrosion</b></td><td>Stacking DoT</td><td class="yes">Yes, ramps damage</td><td class="no">No</td><td class="no">No</td><td>Chaff, fast-firing weapons</td></tr>
+            <tr class="searchable"><td><span class="status-dot breach"></span><b>Breach</b></td><td>Damage amp</td><td>Debuff, refresh</td><td class="na">—</td><td class="na">No damage</td><td>Setup for burst and Rupture</td></tr>
+            <tr class="searchable"><td><span class="status-dot virus"></span><b>Virus</b></td><td>Max-HP DoT</td><td class="no">No — must expire</td><td class="no">No</td><td class="yes">Yes</td><td>Tanks, bosses, high-HP elites</td></tr>
+            <tr class="searchable"><td><span class="status-dot emp"></span><b>EMP</b></td><td>Slow → stun</td><td class="yes">1–10, then consume</td><td class="no">No (burst)</td><td class="yes">Yes</td><td>Single tough targets, ships</td></tr>
+            <tr class="searchable"><td><span class="status-dot irradiation"></span><b>Irradiation</b></td><td>Attack lockout</td><td>No</td><td class="no">No</td><td class="yes">Yes</td><td>Snipers, chargers, casters</td></tr>
+            <tr class="searchable"><td><span class="status-dot rupture"></span><b>Rupture</b></td><td>Hit-based DoT</td><td>Duration only</td><td class="no">No</td><td class="yes">Yes</td><td>Slow, heavy hits and melee</td></tr>
+            <tr class="searchable"><td><span class="status-dot disruption"></span><b>Disruption</b></td><td>Unclear debuff</td><td>Unknown</td><td class="na">—</td><td class="na">No damage</td><td>Unconfirmed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="status-grid">
+
+        <article class="status-card sear searchable" id="sear">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3c1 3.2-2.4 4.6-2.4 7.4 0 1.5 1 2.6 2.4 2.6s2.4-1.1 2.4-2.6c0-1.3-.6-2.2-1.2-3.2 2.9 1.6 5 4.6 5 7.8A6.2 6.2 0 0 1 12 21a6.2 6.2 0 0 1-6.2-6.2c0-3.8 3-6.3 6.2-11.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Sear</h3><p class="status-role">Fire · damage over time</p></div>
+            <span class="status-tag tag-dot">DoT</span>
+          </header>
+          <div class="chips">
+            <span class="chip good">Pierces shields</span><span class="chip good">Can kill</span><span class="chip bad">Cannot stack</span><span class="chip">Refresh to extend</span>
+          </div>
+          <p>Burns the target for damage over a duration set by the module that applies it. Reapplying <b>refreshes</b> the timer instead of adding a second instance.</p>
+          <p class="callout-inline"><b>Why it matters:</b> it is the only DoT that works while shields are up. Excellent on Heavy Drones — thick shield, small HP — and on any target you want to damage while repositioning.</p>
+          <dl class="mini">
+            <div><dt>Best on</dt><dd>Fast application, then disengage. Chaff and shielded low-HP units.</dd></div>
+            <div><dt>Sources</dt><dd>Ignition Coil · Ember Slugs · Danger Close · Emergency Vent · Firestorm · Burning Retaliation · Sear Riposte · ship Ignition Coil · Flammable Barrel Lubricants (type)</dd></div>
+            <div><dt>Synergy</dt><dd>Melting Point turns Sear into Breach · Firestorm spreads Sear on kill · Weaponized Radiators boosts Sear damage.</dd></div>
+            <div><dt>Watch out</dt><dd>Chaos Fire is weaker than a Superior Sear module. Sear's damage boost does <em>not</em> make Corrosion/Rupture stronger.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card corrosion searchable" id="corrosion">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3s6 6.7 6 11a6 6 0 0 1-12 0c0-4.3 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="14" r="1" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="currentColor"/></svg>
+            </span>
+            <div><h3>Corrosion</h3><p class="status-role">Acid · stacking damage over time</p></div>
+            <span class="status-tag tag-dot">DoT</span>
+          </header>
+          <div class="chips">
+            <span class="chip bad">Blocked by shields</span><span class="chip bad">Cannot kill</span><span class="chip good">Stacks damage</span><span class="chip">No refresh</span>
+          </div>
+          <p>Each new stack raises the damage of the debuff already on the target. Adding stacks does <b>not</b> refresh the duration of the existing stacks, so it ramps hard and then falls off.</p>
+          <p class="callout-inline"><b>Why it matters:</b> the best status for fast-firing weapons. Empty a Stinger or LMG into a target to build a real acid burn — but it will always leave them alive at the end.</p>
+          <dl class="mini">
+            <div><dt>Best on</dt><dd>High fire-rate guns: Stinger MP-75, CX-305 Sideclip, Ironbelt LMG, VSR Halberd.</dd></div>
+            <div><dt>Sources</dt><dd>Acid Injector · Chemical Payload · Acid Riposte · Corroded Servos · Static Overload · ship Acid Injector · Acidic Munition Payload (type)</dd></div>
+            <div><dt>Synergy</dt><dd>Corroded Servos converts Corrosion stacks into EMP · Structural Weakness adds direct damage vs corroded targets.</dd></div>
+            <div><dt>Watch out</dt><dd>Cannot land the killing blow. Finish with anything else — even a pistol round.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card breach searchable" id="breach">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 8 3 4-2 1 3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Breach</h3><p class="status-role">Structural · damage amplification</p></div>
+            <span class="status-tag tag-amp">Amp</span>
+          </header>
+          <div class="chips">
+            <span class="chip good">Boosts all damage</span><span class="chip good">Boosts Rupture</span><span class="chip">No damage itself</span><span class="chip">Refresh</span>
+          </div>
+          <p>The affected target takes increased damage from <b>every source</b>, including status effects. It is a setup debuff, not a damage source.</p>
+          <p class="callout-inline"><b>Why it matters:</b> direct damage feels the biggest increase, most DoTs barely notice it — but <b>Rupture</b> is the exception, and the combo is one of the strongest single-target setups in the game.</p>
+          <dl class="mini">
+            <div><dt>Best on</dt><dd>Elites, tanks and ships you are about to burst down.</dd></div>
+            <div><dt>Sources</dt><dd>Armor Piercer · Melting Point (from Sear) · Breach Riposte · Breakthrough · Metal Recycle · Ruptured Armor (from Rupture) · ship Armor Piercer</dd></div>
+            <div><dt>Synergy</dt><dd>Breached Armour (Breach → Rupture) · Breakthrough (shrapnel behind breached targets) · Metal Recycle (ammo back) · increases EMP burst.</dd></div>
+            <div><dt>Watch out</dt><dd>Don't expect Breach to supercharge Corrosion or Virus. Its status amplification is mostly a Rupture thing.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card virus searchable" id="virus">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+            </span>
+            <div><h3>Virus</h3><p class="status-role">Bio · max-HP damage over time</p></div>
+            <span class="status-tag tag-dot">DoT</span>
+          </header>
+          <div class="chips">
+            <span class="chip bad">Blocked by shields</span><span class="chip good">Can kill</span><span class="chip bad">No stack / no refresh</span><span class="chip">Reapply after expiry</span>
+          </div>
+          <p>Deals damage based on the target's <b>maximum HP</b> over time. It cannot be stacked or refreshed — you must wait for it to expire before applying it again.</p>
+          <p class="callout-inline"><b>Why it matters:</b> percentage damage is the great equalizer. Against a high-HP elite or boss, Virus does more work than any flat-damage status. Fire, then kite.</p>
+          <dl class="mini">
+            <div><dt>Best on</dt><dd>High-HP tanks and bosses. Pair with Breach for a brutal opener.</dd></div>
+            <div><dt>Sources</dt><dd>Payload Injector · Packetized Payload · Virus Riposte · Plague · Adaptive Viral Payload · ship Payload Injector</dd></div>
+            <div><dt>Synergy</dt><dd>Viral Empowerment boosts all other active damage effects · Plague spreads Virus on kill · Adaptive Viral Payload spreads <em>all</em> statuses on kill.</dd></div>
+            <div><dt>Watch out</dt><dd>Do not spam reapplication — it does nothing until the current infection ends.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card emp searchable" id="emp">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L10 22l8.5-11.5H13L13.5 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>EMP</h3><p class="status-role">Electric · slow into stun</p></div>
+            <span class="status-tag tag-cc">Control</span>
+          </header>
+          <div class="chips">
+            <span class="chip bad">Burst blocked by shields</span><span class="chip good">Can kill</span><span class="chip good">Stacks 1–10</span><span class="chip">10 = 4s freeze</span>
+          </div>
+          <p>Each stack slows the target's attacks and movement. At <b>10 stacks</b>, all stacks are consumed: the target is frozen for <b>4 seconds</b> and takes a burst of damage.</p>
+          <p class="callout-inline"><b>Why it matters:</b> it is both soft CC and a burst window. The stun is free damage time for your team — and on ships, 10 stacks makes them spin out.</p>
+          <dl class="mini">
+            <div><dt>The burst</dt><dd>≈50 flat damage (community-tested). Resolves before direct damage, is increased by Breach, and is not affected by Focus Module or on-foot damage buffs.</dd></div>
+            <div><dt>Sources</dt><dd>Overcharge Cell · Static Cascade (crits) · Melee Punish EMP · EMP Riposte · Corroded Servos (from Corrosion) · Viral Buildup (from Virus) · ship Overcharge Cell · Conductive Shells (type)</dd></div>
+            <div><dt>Synergy</dt><dd>Corrosion → EMP · Virus → EMP · Oversized Capacitor Banks boosts EMP damage · EMP Shield Siphon / Parasitic Shield Recharge convert EMP hits into shields.</dd></div>
+            <div><dt>Watch out</dt><dd>Ships: Gunships disengage, but <b>Corvettes ignore EMP</b>. The burst does not pierce shields.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card irradiation searchable" id="irradiation">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 10c-1-3-1.4-5.6-.5-7.5M12 10c2.6-.8 4.6-2.4 5.6-4.6M12 13.5c1.8 2.4 3.8 4 6 4.4M10.5 13.5c-2.4 2.4-3.4 5.2-3.2 7.4M13.5 13.5c-.7 2.7.2 5.4 1.7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <div><h3>Irradiation</h3><p class="status-role">Radiation · attack lockout</p></div>
+            <span class="status-tag tag-cc">Control</span>
+          </header>
+          <div class="chips">
+            <span class="chip bad">Blocked by shields</span><span class="chip good">Can kill</span><span class="chip">Not a full stun</span><span class="chip good">Interrupts attacks</span>
+          </div>
+          <p>Makes the target twitch and <b>disables its attacks</b>, interrupting both ongoing and charging attacks. It can still move — this is a weapon lockout, not a stun.</p>
+          <p class="callout-inline"><b>Why it matters:</b> it cancels the attacks that actually kill you — sniper shots, charges and big windups. Rare on on-foot weapons, which is probably why it's so strong.</p>
+          <dl class="mini">
+            <div><dt>Best on</dt><dd>Sniper Drones, charging enemies, anything with a visible windup.</dd></div>
+            <div><dt>Sources</dt><dd>Rad Bullets · Hitch (crits) · Radioactive Retaliation · ship Radioactive Additives (from Corrosion) · Radioactive Overload / Disruptive Contamination (from EMP) · Irradiated Barrels (type)</dd></div>
+            <div><dt>Synergy</dt><dd>EMP → Irradiation chains · Radioactive Retaliation guarantees and spreads Irradiation while you are irradiated yourself.</dd></div>
+            <div><dt>Watch out</dt><dd>Inconsistent on Spider Tanks, <b>doesn't work on Rocket Drones</b>, and Corvettes / Missile Gunships ignore it. It does interrupt Sniper Ship boosts.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card rupture searchable" id="rupture">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 1.2-4.8 4.4 1.2 6.9L12 18l-4.9 3.5 1.2-6.9-4.8-4.4L10 9l2-6.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Rupture</h3><p class="status-role">Kinetic · hit-based damage over time</p></div>
+            <span class="status-tag tag-dot">DoT</span>
+          </header>
+          <div class="chips">
+            <span class="chip bad">Blocked by shields</span><span class="chip good">Can kill</span><span class="chip good">Stacks duration</span><span class="chip">First hit sets damage</span>
+          </div>
+          <p>Creates a damage pool based on the hit that procced it, then bleeds that damage out over time. Each stack adds <b>6 seconds</b> of duration; the first stack's damage is the damage per tick.</p>
+          <p class="callout-inline"><b>Example:</b> an 80-damage Javelin hit with a 1.3× Rupture becomes 104 damage over 6 seconds — about 17.3 DPS.</p>
+          <dl class="mini">
+            <div><dt>Stacking</dt><dd>New stacks extend duration but do not refresh old stacks, and a bigger later hit does not raise the tick damage. Open with your hardest hit.</dd></div>
+            <div><dt>Best on</dt><dd>Slow, hard-hitting weapons and melee: SR.99 Javelin, Heat Blade, Wrench.</dd></div>
+            <div><dt>Sources</dt><dd>Precision Cut · Reaper Munition · Rupture Riposte · ship Gauss Barrel (type) · Tungsten Slug Ammunition Fabricator (boost)</dd></div>
+            <div><dt>Synergy</dt><dd><b>Breach is the only status that noticeably increases Rupture damage</b> · Breakpoint detonates the pool · Ruptured Armor turns a big pool into Breach · Thermal Friction turns Rupture into Sear.</dd></div>
+            <div><dt>Watch out</dt><dd>Shotguns use per-pellet damage. Crit scaling only applies to chance-based Rupture since Patch 9.</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-card disruption searchable" id="disruption">
+          <header class="status-head">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Disruption</h3><p class="status-role">Signal · undocumented debuff</p></div>
+            <span class="status-tag tag-unk">Unverified</span>
+          </header>
+          <div class="chips">
+            <span class="chip">No confirmed test</span><span class="chip">No damage</span><span class="chip">Ship modules only</span>
+          </div>
+          <p>The least-documented status. Community testers describe it as a <b>damage-reduction debuff</b>, but the in-game wording is ambiguous and nobody has published a clean test of it.</p>
+          <p class="callout-inline"><b>Why it matters:</b> only one known source exists — the ship <b>Static Reaction</b> module, which can apply Disruption when hitting an EMP-affected target. Treat it as a curiosity until someone tests it properly.</p>
+          <dl class="mini">
+            <div><dt>Known source</dt><dd>Static Reaction (ship weapon module): if the target has EMP, chance on hit to apply Disruption.</dd></div>
+            <div><dt>Reported effect</dt><dd>Reduces damage dealt or taken by the affected target — direction unconfirmed.</dd></div>
+            <div><dt>Verdict</dt><dd>Do not build around it yet. If you roll it, check the in-game tooltip after the next patch.</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="combos" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">03 · Interactions</p>
+        <h2>Combos that actually matter</h2>
+        <p class="section-sub">Status effects are not solo acts. These are the module pairings worth farming for.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill breach">Breach</span><span class="combo-plus">+</span><span class="pill rupture">Rupture</span><span class="combo-badge">Best single-target</span></div>
+          <h3>The damage amp</h3>
+          <p>Breach is the only status that meaningfully increases Rupture damage. Apply Breach first, then land your biggest hit to snapshot a huge Rupture pool.</p>
+          <p class="fine">Modules: Armor Piercer → Precision Cut / Reaper Munition · Ruptured Armor (Rupture → Breach) · Breached Armour (Breach → Rupture) · Breakpoint (detonate the pool).</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill corrosion">Corrosion</span><span class="combo-plus">→</span><span class="pill emp">EMP</span><span class="combo-badge">Fast-fire lockdown</span></div>
+          <h3>Acid into static</h3>
+          <p>Corroded Servos applies EMP once a target has enough Corrosion stacks. On a fast weapon you naturally build acid, then auto-stack EMP into a 4-second freeze.</p>
+          <p class="fine">Modules: Acid Injector + Corroded Servos · finish with Overwhelm for more damage per active status.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill emp">EMP</span><span class="combo-plus">→</span><span class="pill irradiation">Irradiation</span><span class="combo-badge">Attack shutdown</span></div>
+          <h3>Two layers of control</h3>
+          <p>EMP slows, then freezes; Irradiation disables attacks and interrupts windups. Together they turn a dangerous elite into a stationary target dummy.</p>
+          <p class="fine">Modules: Radioactive Overload · Disruptive Contamination · Radioactive Additives (Corrosion → Irradiation) · Rad Bullets / Hitch.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill virus">Virus</span><span class="combo-plus">+</span><span class="pill breach">Breach</span><span class="combo-badge">Tank shredder</span></div>
+          <h3>Percent damage, amplified</h3>
+          <p>Virus scales off max HP, so it is already the tank answer. Breach multiplies everything on the target, and Viral Empowerment boosts your other effects while the infection runs.</p>
+          <p class="fine">Modules: Payload Injector / Packetized Payload + Armor Piercer · Plague spreads Virus on kill · Adaptive Viral Payload spreads every status on kill.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill sear">Sear</span><span class="combo-plus">→</span><span class="pill breach">Breach</span><span class="combo-badge">Shield-safe opener</span></div>
+          <h3>Burn, then break</h3>
+          <p>Sear is the only DoT that works before shields drop. Melting Point converts that Sear into Breach, setting up your direct damage without waiting for the shield.</p>
+          <p class="fine">Modules: Ignition Coil / Ember Slugs + Melting Point · Firestorm spreads Sear to packs on kill.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill rupture">Rupture</span><span class="combo-plus">→</span><span class="pill sear">Sear</span><span class="combo-badge">DoT conversion</span></div>
+          <h3>Bleed into burn</h3>
+          <p>Thermal Friction applies Sear when you hit a Ruptured target. With a slow weapon you keep both DoTs rolling while you reload or reposition.</p>
+          <p class="fine">Modules: Precision Cut / Reaper Munition + Thermal Friction · add Breach to make the Rupture portion hit harder.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill virus">Virus</span><span class="combo-plus">→</span><span class="pill emp">EMP</span><span class="combo-badge">Chain control</span></div>
+          <h3>Infect, then overload</h3>
+          <p>Viral Buildup applies EMP to Virus-infected targets. It turns a percentage-damage opener into a stun setup without spending a second module slot on EMP chance.</p>
+          <p class="fine">Modules: Payload Injector + Viral Buildup · pair with Breach and a hard-hitting finisher.</p>
+        </article>
+        <article class="combo searchable">
+          <div class="combo-top"><span class="pill all">Any status</span><span class="combo-plus">+</span><span class="pill all">Overwhelm</span><span class="combo-badge">Status-count payoff</span></div>
+          <h3>More debuffs, more damage</h3>
+          <p>Overwhelm grants bonus damage for every status active on the target. A weapon that applies two or three effects turns into a direct-damage monster.</p>
+          <p class="fine">Modules: Overwhelm · combine with Chaos Theory (random status on hit) for maximum uptime, at the cost of consistency.</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">Build recipes</h3>
+      <div class="table-wrap">
+        <table class="table sortable">
+          <caption class="sr-only">Recommended status builds by job</caption>
+          <thead><tr><th class="sort">Job</th><th>Weapon shape</th><th>Status plan</th><th>Key modules</th></tr></thead>
+          <tbody>
+            <tr class="searchable"><td><b>Trash clear</b></td><td>Fast SMG / LMG / shotgun</td><td>Sear spread, Corrosion ramp</td><td>Ignition Coil, Firestorm, Acid Injector</td></tr>
+            <tr class="searchable"><td><b>Shielded elite</b></td><td>Any direct-damage gun</td><td>Sear through shield → Breach → burst</td><td>Ember Slugs, Melting Point, Armor Piercer</td></tr>
+            <tr class="searchable"><td><b>Tank / boss</b></td><td>Slow hard hitter</td><td>Virus + Breach + Rupture</td><td>Payload Injector, Armor Piercer, Reaper Munition</td></tr>
+            <tr class="searchable"><td><b>Fast-fire ramp</b></td><td>Stinger / Sideclip / LMG</td><td>Corrosion → EMP → Overwhelm</td><td>Acid Injector, Corroded Servos, Overwhelm</td></tr>
+            <tr class="searchable"><td><b>Slow sniper / melee</b></td><td>Javelin / Heat Blade / Wrench</td><td>Rupture + Breach, detonate with Breakpoint</td><td>Precision Cut, Armor Piercer, Breakpoint</td></tr>
+            <tr class="searchable"><td><b>CC lock</b></td><td>Anything with crit</td><td>EMP 10-stack freeze + Irradiation lockout</td><td>Static Cascade, Hitch, Rad Bullets</td></tr>
+            <tr class="searchable"><td><b>Melee parry</b></td><td>Crowbar / Heat Blade / Wrench</td><td>Riposte status on deflect, then burst</td><td>Sear / Breach / EMP / Rupture / Virus Riposte, Parry Lunge</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>One warning about Chaos</strong>
+        <p>Chaos Theory applies a random status on hit. It is fun and great for Overwhelm uptime, but Chaos Fire is explicitly weaker than a Superior Sear. For a serious build, roll the status you actually need.</p>
+      </div>
+    </section>
+
+    <section id="weapons" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">04 · On foot</p>
+        <h2>Weapons</h2>
+        <p class="section-sub">Level-1 stats for the current loot system. Rarity and modules matter more than the base gun.</p>
+      </div>
+
+      <div class="grid grid-3 compact">
+        <article class="card searchable"><h3>Rarities</h3><p><b>Standard → Refined → Advanced → Superior.</b> Max levels 5 / 7 / 10 / 12. Higher rarity = more module slots and better upgrade ceiling.</p></article>
+        <article class="card searchable"><h3>Module slots</h3><p>Two <b>Upgradeable Features</b> slots on every weapon, plus <b>0 / 1 / 2 / 3</b> custom module slots by rarity. Modules can never exceed the weapon's rarity.</p></article>
+        <article class="card searchable"><h3>Blueprints</h3><p>Scan a gun with <b>E</b> to save it as a blueprint, then craft or upgrade copies at the <b>Assembler</b> with ingots. No more losing a favourite roll.</p></article>
+      </div>
+
+      <h3 class="subhead">Primary firearms</h3>
+      <div class="table-wrap">
+        <table class="table sortable">
+          <caption class="sr-only">Primary firearms with level 1 stats</caption>
+          <thead>
+            <tr><th class="sort">Weapon</th><th>Type</th><th class="sort">Damage</th><th class="sort">Fire rate</th><th class="sort">DPS</th><th class="sort">Mag</th><th class="sort">Reload</th><th>Best status pairing</th></tr>
+          </thead>
+          <tbody>
+            <tr class="searchable"><td><b>VSR Halberd</b></td><td>Burst rifle</td><td>10.5</td><td>4.5</td><td>47.7</td><td>26</td><td>2.4s</td><td>Corrosion / EMP</td></tr>
+            <tr class="searchable"><td><b>CX-305 Sideclip</b></td><td>SMG</td><td>7.5</td><td>14.3</td><td>107.1</td><td>28</td><td>1.7s</td><td>Corrosion / EMP / Sear</td></tr>
+            <tr class="searchable"><td><b>MAW-23</b></td><td>Shotgun</td><td>5.5 ×14 pellets</td><td>1.4</td><td>7.9 (14 BPS)</td><td>5</td><td>1.8s</td><td>Sear spread; Rupture is per-pellet</td></tr>
+            <tr class="searchable"><td><b>SR.99 Javelin</b></td><td>Marksman rifle</td><td>46.0</td><td>1.1</td><td>51.1</td><td>5</td><td>2.6s</td><td>Rupture / Breach / Virus</td></tr>
+            <tr class="searchable"><td><b>Ironbelt LMG</b></td><td>LMG</td><td>8.5</td><td>9.1</td><td>77.3</td><td>45</td><td>3.3s</td><td>Corrosion / EMP</td></tr>
+            <tr class="searchable"><td><b>Bulldog-SA7</b></td><td>Assault rifle</td><td>17.5</td><td>6.5</td><td>112.9</td><td>14</td><td>2.1s</td><td>EMP / Corrosion</td></tr>
+            <tr class="searchable"><td><b>Stinger MP-75</b></td><td>SMG</td><td>7.0</td><td>20.0</td><td>140.0</td><td>28</td><td>2.2s</td><td>Corrosion / EMP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Stats are level 1 and community-maintained. In-game DPS does not count extra projectiles — multiply by projectile count for Flechette / Splinter builds.</p>
+
+      <h3 class="subhead">Melee</h3>
+      <div class="table-wrap">
+        <table class="table sortable">
+          <caption class="sr-only">Melee weapons</caption>
+          <thead><tr><th class="sort">Weapon</th><th>Weight</th><th class="sort">Damage</th><th class="sort">DPS</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr class="searchable"><td><b>Crowbar</b></td><td>Light</td><td>45.0</td><td>120.0</td><td>Fastest swings; good Riposte carrier</td></tr>
+            <tr class="searchable"><td><b>Heat Blade</b></td><td>Medium</td><td>60</td><td>129.7</td><td>Best melee DPS; pairs with Rupture/Breach</td></tr>
+            <tr class="searchable"><td><b>Wrench</b></td><td>Heavy</td><td>50</td><td>111.1</td><td>Heaviest hit for Rupture snapshots</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">All melee has infinite use, a three-swing combo, and a timed secondary-fire <b>parry</b> that deflects gunfire. Riposte modules apply a status after a deflect.</p>
+
+      <div class="grid grid-2">
+        <div>
+          <h3 class="subhead">Expendables</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">Expendable weapons</caption>
+              <thead><tr><th>Weapon</th><th>Role</th><th>Ammo</th><th>Damage</th></tr></thead>
+              <tbody>
+                <tr class="searchable"><td><b>Rocket Launcher</b></td><td>Anti-ship</td><td>3</td><td>≈600</td></tr>
+                <tr class="searchable"><td><b>Railgun</b></td><td>Anti-ship</td><td>4</td><td>≈800</td></tr>
+                <tr class="searchable"><td><b>Minigun</b></td><td>Anti-infantry</td><td>400</td><td>≈15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Cannot be refilled, scanned or upgraded. Use them, then drop them.</p>
+        </div>
+        <div>
+          <h3 class="subhead">Throwables &amp; support</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">Throwables and support items</caption>
+              <thead><tr><th>Item</th><th>Effect</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr class="searchable"><td><b>Sticky Grenade</b></td><td>Sticks to surfaces / enemies</td><td>≈340 dmg</td></tr>
+                <tr class="searchable"><td><b>Frag Grenade</b></td><td>Area explosive</td><td>≈340 dmg</td></tr>
+                <tr class="searchable"><td><b>Med EM-8</b></td><td>Deployable AoE heal (green circle)</td><td>—</td></tr>
+                <tr class="searchable"><td><b>Deployable Shield</b></td><td>Bubble cover vs gunfire</td><td>—</td></tr>
+                <tr class="searchable"><td><b>Damage Amplifier</b></td><td>Yellow circle, +damage for players inside</td><td>—</td></tr>
+                <tr class="searchable"><td><b>Med Stim</b></td><td>Self-heal</td><td>+50 HP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Weapon-shape rule</strong>
+        <p>Fast weapons want statuses that build: <b>Corrosion, EMP, Sear refresh</b>. Slow weapons want statuses that snapshot: <b>Rupture, Virus, Breach</b>. A shotgun is a strange middle case — it makes Rupture very long, not very strong.</p>
+      </div>
+    </section>
+
+    <section id="ship" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">05 · In space</p>
+        <h2>Ship reference</h2>
+        <p class="section-sub">Three hulls, three layers of survival, and weapons that can roll the same status modules as your gun.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card searchable ship-card">
+          <h3>C-3 Catamaran <span class="tag">Starter</span></h3>
+          <p class="ship-role">Balanced · 2–4 crew</p>
+          <ul class="specs">
+            <li><span>Pilot cannons</span><b>1</b></li>
+            <li><span>Multi-turrets</span><b>1</b></li>
+            <li><span>Special weapons</span><b>2</b></li>
+          </ul>
+          <p>Free starter ship. The default answer to every problem — enough gun for a gunner, enough special slots for a railgun and a shield tool.</p>
+        </article>
+        <article class="card searchable ship-card">
+          <h3>DT-4 Dart <span class="tag">Light</span></h3>
+          <p class="ship-role">Fast · 1–2 crew</p>
+          <ul class="specs">
+            <li><span>Pilot cannons</span><b>2</b></li>
+            <li><span>Multi-turrets</span><b>0</b></li>
+            <li><span>Special weapons</span><b>1</b></li>
+          </ul>
+          <p>Unlocked by Berit's mission. Two forward guns and no turret means the pilot does the damage; ideal solo or duo hit-and-run.</p>
+        </article>
+        <article class="card searchable ship-card">
+          <h3>H-5 Hammerhead <span class="tag">Heavy</span></h3>
+          <p class="ship-role">Tank · 3–4 crew</p>
+          <ul class="specs">
+            <li><span>Pilot cannons</span><b>0</b></li>
+            <li><span>Multi-turrets</span><b>4</b></li>
+            <li><span>Special weapons</span><b>4</b></li>
+          </ul>
+          <p>Found as a derelict in the Icarion Reaches. No pilot guns at all — a full crew turns it into a gun platform.</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">Surviving in a ship</h3>
+      <div class="grid grid-2">
+        <article class="card searchable"><h3>Shields</h3><p>Segmented blue bars. The <b>Shield Component</b> automatically restores them. If a segment is destroyed and flashes red, repair it with a <b>Ship Shield Unit</b> on EVA.</p><p>While any shield bar is up, fires and similar ship emergencies do not occur.</p><p class="fine">With a Shield Component installed, the pilot can deploy a Front Shield that blocks projectiles.</p></article>
+        <article class="card searchable"><h3>Hull &amp; fire</h3><p>The green bar is ship health. It only takes damage once shields are down. At 0, a Core Life is consumed and part of the hull is restored — but you also inherit fires, radiation leaks, decompression and system faults.</p><p class="fine">Repair kits restore ship health; they do not fix shields. Breaches are patched from outside.</p></article>
+        <article class="card searchable"><h3>Core Lives</h3><p>You start with <b>3 red Core Lives</b>. Hitting 0 hull consumes one; losing all of them ends the run.</p><p>Since the Anniversary update they no longer drop as loot or appear at vendors — treat every hull loss as permanent.</p></article>
+        <article class="card searchable"><h3>Crew Lives &amp; downed</h3><p>Green figure icons are Crew Lives. A forced respawn consumes one; when the pool is empty, another respawn consumes a Core Life to refill it.</p><p class="fine">The first down applies a debuff that makes the next down an instant death. Clear it at the Med-Station.</p></article>
+      </div>
+
+      <h3 class="subhead">Ship weapons</h3>
+      <div class="table-wrap">
+        <table class="table sortable">
+          <caption class="sr-only">Ship weapon categories and roles</caption>
+          <thead><tr><th class="sort">Weapon</th><th>Category</th><th>Role</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr class="searchable"><td><b>Fragment Cannon</b></td><td>Pilot cannon</td><td>Balanced starter</td><td>Good all-round damage and ammo use</td></tr>
+            <tr class="searchable"><td><b>Disruptor Laser</b></td><td>Pilot cannon</td><td>Ammo-free sustained fire</td><td>Lower damage, no ammo cost</td></tr>
+            <tr class="searchable"><td><b>Reaver</b></td><td>Pilot cannon</td><td>Rotary / sustained</td><td>Reworked from the old Pulse Cannon</td></tr>
+            <tr class="searchable"><td><b>Bolt Accelerator</b></td><td>Pilot cannon</td><td>Heavy single shot</td><td>High damage, slow cycle; buffed to 400 damage</td></tr>
+            <tr class="searchable"><td><b>Assault Turrets</b></td><td>Multi-turret</td><td>Balanced gunner</td><td>Default turret; good damage-to-ammo ratio</td></tr>
+            <tr class="searchable"><td><b>Gatling Turrets</b></td><td>Multi-turret</td><td>High DPS, high ammo</td><td>Burns ammunition fast</td></tr>
+            <tr class="searchable"><td><b>Flak Launcher</b></td><td>Multi-turret</td><td>Anti-swarm</td><td>Good vs fighters and drones</td></tr>
+            <tr class="searchable"><td><b>Mining Lasers</b></td><td>Multi-turret</td><td>Ammo-free cutter</td><td>Low damage; useful when out of ammo</td></tr>
+            <tr class="searchable"><td><b>Lance Railgun</b></td><td>Special</td><td>Single-target nuke</td><td>Huge hit, long reload</td></tr>
+            <tr class="searchable"><td><b>Missile Launcher</b></td><td>Special</td><td>Tracking swarm clear</td><td>Missiles track separately; 1000 damage after hotfix</td></tr>
+            <tr class="searchable"><td><b>Burst Shield</b></td><td>Special</td><td>Defensive bubble</td><td>Blocks incoming fire for a window</td></tr>
+            <tr class="searchable"><td><b>Targeting Module</b></td><td>Special</td><td>Damage amp</td><td>Marks one target for increased precision/damage</td></tr>
+            <tr class="searchable"><td><b>Vulcan Rotary Cannon</b></td><td>Special</td><td>Sustained anti-ship</td><td>Added in the Weapons Update</td></tr>
+            <tr class="searchable"><td><b>Thunderburst Cannon</b></td><td>Special</td><td>Heavy burst</td><td>Added in the Weapons Update</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card searchable">
+          <h3>Ship status quirks</h3>
+          <ul class="bullets">
+            <li><b>EMP:</b> 10 stacks makes ships spin out. Gunships disengage. <b>Corvettes ignore EMP.</b></li>
+            <li><b>Irradiation:</b> interrupts Sniper Ship boosts and shortens Corvette autocannon bursts. Corvettes and Missile Gunships otherwise ignore it.</li>
+            <li><b>Breach + Rupture:</b> the same combo works in space. Open with Breach, then a railgun or missile hit.</li>
+            <li><b>Sear:</b> still the shield-piercing option, but enemy ships are mostly hull — Corrosion and Rupture get more value once shields are down.</li>
+          </ul>
+        </article>
+        <article class="card searchable">
+          <h3>Reactor and aux modules</h3>
+          <p>Reactors and aux generators can roll modules that boost a specific status damage type across <b>all</b> weapons: Sear, Corrosion, EMP, Irradiation, Rupture.</p>
+          <p>These also buff <b>on-foot</b> status damage — a Sear/Rupture reactor roll is a real damage increase for your gun, not just the ship.</p>
+          <p class="fine">Ship weapons can also roll Armor Piercer, Acid Injector, Payload Injector, Overcharge Cell, Ignition Coil and the rest of the status module pool.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="enemies" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">06 · Threats</p>
+        <h2>Enemies &amp; hazards</h2>
+        <p class="section-sub">Known health/shield values where the community has them — and which statuses each enemy ignores.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table sortable">
+          <caption class="sr-only">Enemy health, shields and status notes</caption>
+          <thead><tr><th class="sort">Enemy</th><th class="sort">HP</th><th class="sort">Shield</th><th>Threat</th><th>Status notes</th></tr></thead>
+          <tbody>
+            <tr class="searchable"><td><b>Raptor</b></td><td>140</td><td>—</td><td>Basic walker</td><td>Standard target</td></tr>
+            <tr class="searchable"><td><b>Heavy Raptor</b></td><td>400</td><td>40 (5s downtime)</td><td>Heavy walker</td><td>Good Virus/Breach target</td></tr>
+            <tr class="searchable"><td><b>Drone</b></td><td>70</td><td>—</td><td>Basic flyer</td><td>Chaff; Sear cleans up</td></tr>
+            <tr class="searchable"><td><b>Heavy Drone</b></td><td>145</td><td>110</td><td>Shielded flyer</td><td>Sear is excellent: thick shield, low HP</td></tr>
+            <tr class="searchable"><td><b>Rocket Drone</b></td><td>250</td><td>—</td><td>Rocket artillery</td><td><b>Immune to Irradiation</b></td></tr>
+            <tr class="searchable"><td><b>Flame Spider</b></td><td>Low</td><td>—</td><td>Flamethrower swarm</td><td>Its flames pierce personal shields</td></tr>
+            <tr class="searchable"><td><b>Rad Spider</b></td><td>Low</td><td>—</td><td>Radiation suicide</td><td>Applies radiation; kill at range</td></tr>
+            <tr class="searchable"><td><b>Seeker</b></td><td>Very low</td><td>—</td><td>Suicide swarm</td><td>Any hit kills; prioritize</td></tr>
+            <tr class="searchable"><td><b>Beam Drone</b></td><td>—</td><td>—</td><td>Heavy laser</td><td>Break line of sight or lock it down</td></tr>
+            <tr class="searchable"><td><b>Sniper Drone</b></td><td>—</td><td>—</td><td>Long-range shot</td><td><b>Irradiation cancels its shot</b></td></tr>
+            <tr class="searchable"><td><b>Taser</b></td><td>—</td><td>—</td><td>Disabler</td><td>Interrupt before it reaches you</td></tr>
+            <tr class="searchable"><td><b>Spider Tank</b></td><td>—</td><td>—</td><td>Mini-boss</td><td>Irradiation is inconsistent on it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Elites come in two tiers: <b>yellow</b> (normal elite) and <b>white</b> ("elite-elite"). Threat Levels now run 1–8. Blank values are not published by the community yet.</p>
+
+      <div class="grid grid-3">
+        <article class="card searchable"><h3>Environmental</h3><p>Endless asteroids, micro-meteorites, <b>ion storms</b> and <b>solar flares</b>. These pressure shields and force repairs while you fight.</p></article>
+        <article class="card searchable"><h3>Ship emergencies</h3><p><b>Fire</b> (extinguisher), <b>radiation leak</b> (disables power-grid systems), <b>decompression/breach</b> (EVA patch), and power faults. Triage: active threat &gt; hole in the ship &gt; tidy-up.</p></article>
+        <article class="card searchable"><h3>Boarding</h3><p>Enemies can spawn or teleport aboard — especially if you kill them from the air. Onboard enemies may attack the <b>ship itself</b> instead of hunting players.</p></article>
+      </div>
+    </section>
+
+    <section id="modules" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">07 · Cheat sheet</p>
+        <h2>Status modules at a glance</h2>
+        <p class="section-sub">Every known module that applies, converts, spreads or pays off a status. Names are internal; the game hides them.</p>
+      </div>
+
+      <p class="fine">“Foot” = on-foot weapons · “Ship” = ship weapon components · “Any” = both. Modules marked “convert” change an existing status or projectile type rather than applying one directly.</p>
+
+      <details class="module-group" open>
+        <summary><span class="status-dot sear"></span> Sear modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Ignition Coil</td><td>Chance to apply Sear damage over time</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Ember Slugs</td><td>After dealing X damage, apply Sear over time</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Danger Close</td><td>Sear chance scales from 0% at range to 100% point-blank</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Emergency Vent</td><td>On reload, Sear nearby enemies</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Firestorm</td><td>On killing a Sear target, damage + Sear nearby enemies</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Burning Retaliation</td><td>While you are Sear-affected, hits guarantee Sear</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Sear Riposte</td><td>Next melee after a deflect applies Sear</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Weaponized Radiators</td><td>+X% Sear damage dealt</td><td>Ship reactor/aux</td></tr>
+              <tr class="searchable"><td>Flammable Barrel Lubricants</td><td>Converts projectile damage type to Sear</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot corrosion"></span> Corrosion modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Acid Injector</td><td>Chance to apply Corrosion DPS</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Chemical Payload</td><td>After X damage, next hit applies Corrosion</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Acid Riposte</td><td>After a deflect, melee applies Corrosion</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Corroded Servos</td><td>At X Corrosion stacks, apply EMP</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Structural Weakness</td><td>+X% damage to Corrosion-affected targets</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Static Overload</td><td>Hitting an EMP target can apply Corrosion</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Acidic Munition Treatment</td><td>+X% Corrosion damage dealt</td><td>Ship reactor/aux</td></tr>
+              <tr class="searchable"><td>Acidic Munition Payload</td><td>Converts projectile damage type to Corrosion</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot breach"></span> Breach modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Armor Piercer</td><td>Chance to Breach on hit</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Melting Point</td><td>If target has Sear, chance on hit to apply Breach</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Breach Riposte</td><td>Next melee after a deflect inflicts Breach</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Breakthrough</td><td>Hitting a Breached enemy pierces and launches shrapnel</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Metal Recycle</td><td>Chance to recover ammo when hitting a Breached target</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Ruptured Armor</td><td>If Rupture pool exceeds X% HP, apply Breach</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Breached Armour</td><td>Hitting a Breached target can add a Rupture pool</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot virus"></span> Virus modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Payload Injector</td><td>Chance to apply Virus (% max HP over time)</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Packetized Payload</td><td>After X damage, infect with Virus</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Virus Riposte</td><td>Next melee after a deflect inflicts Virus</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Plague</td><td>Virus kills spread Virus to nearby enemies, stronger</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Adaptive Viral Payload</td><td>Virus kills spread all active statuses to nearby enemies</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Viral Empowerment</td><td>Applying Virus boosts all other active damage effects</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Vindictive Infection</td><td>+X% damage to Virus-affected targets</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Virus Siphon</td><td>Chance to restore health when hitting a Virus target</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Viral Buildup</td><td>If target has Virus, chance on hit to apply EMP</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot emp"></span> EMP modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Overcharge Cell</td><td>Chance to EMP on hit</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Static Cascade</td><td>Crits apply EMP</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Melee Punish EMP</td><td>Kills charge your next melee with EMP stacks</td><td>Foot</td></tr>
+              <tr class="searchable"><td>EMP Riposte</td><td>After a deflect, melee inflicts EMP stacks</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Corroded Servos</td><td>Corrosion stacks apply EMP</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Viral Buildup</td><td>Virus targets can be EMP'd on hit</td><td>Ship</td></tr>
+              <tr class="searchable"><td>EMP Shield Siphon</td><td>Hitting an EMP target boosts shield regen</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Parasitic Shield Recharge</td><td>Chance to restore shields from damage to EMP targets</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Oversized Capacitor Banks</td><td>+X% EMP damage dealt</td><td>Ship reactor/aux</td></tr>
+              <tr class="searchable"><td>Conductive Shells</td><td>Converts projectile damage type to EMP</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot irradiation"></span> Irradiation modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Rad Bullets</td><td>Chance to apply Irradiation over time</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Hitch</td><td>Crits apply Irradiation (cooldown)</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Radioactive Retaliation</td><td>While irradiated, hits guarantee Irradiation and spread it</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Radioactive Additives</td><td>Corrosion targets can be Irradiated on hit</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Radioactive Overload</td><td>EMP targets can be Irradiated on hit</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Disruptive Contamination</td><td>EMP targets can be Irradiated on hit</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Unshielded Power Connections</td><td>+X% Irradiation damage dealt</td><td>Ship reactor/aux</td></tr>
+              <tr class="searchable"><td>Irradiated Barrels</td><td>Converts projectile damage type to Radiation</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot rupture"></span> Rupture modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Precision Cut</td><td>Chance to apply Rupture equal to X× hit damage</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Reaper Munition</td><td>After X damage, apply a fixed Rupture pool</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Rupture Riposte</td><td>Next melee after a deflect inflicts Rupture</td><td>Melee</td></tr>
+              <tr class="searchable"><td>Breakpoint</td><td>If Rupture pool &gt; remaining HP, consume it for instant damage</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Ruptured Armor</td><td>Large Rupture pools cause Breach</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Thermal Friction</td><td>Rupture targets can be Sear'd on hit</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Breached Armour</td><td>Breached targets can gain a Rupture pool</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Tungsten Slug Ammunition Fabricator</td><td>+X% Rupture damage dealt</td><td>Ship reactor/aux</td></tr>
+              <tr class="searchable"><td>Gauss Barrel</td><td>Converts projectile damage type to Rupture</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="module-group">
+        <summary><span class="status-dot disruption"></span> Disruption &amp; multi-status modules</summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Module</th><th>Effect</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr class="searchable"><td>Static Reaction</td><td>If target has EMP, chance to apply Disruption</td><td>Ship</td></tr>
+              <tr class="searchable"><td>Overwhelm</td><td>+X% damage per active status on the target</td><td>Foot / Ship*</td></tr>
+              <tr class="searchable"><td>Chaos Theory</td><td>Chance to apply a random status on hit</td><td>Foot</td></tr>
+              <tr class="searchable"><td>Chain Link</td><td>Projectiles chain to nearby enemies and can apply statuses</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Adaptive Viral Payload</td><td>Spreads all statuses on a Virus kill</td><td>Foot / Ship</td></tr>
+              <tr class="searchable"><td>Oily Payload</td><td>Effect not yet documented</td><td>Ship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="fine">*Ship Overwhelm description is not fully documented. Module values scale with upgrade points; exact percentages vary by rarity and level.</p>
+    </section>
+
+    <section id="faq" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">08 · Straight answers</p>
+        <h2>FAQ &amp; myths</h2>
+        <p class="section-sub">The questions that come up every time someone tries to build a status weapon.</p>
+      </div>
+
+      <div class="faq">
+        <details class="searchable" open>
+          <summary>Which status effects pierce shields?</summary>
+          <p>Only <b>Sear</b>. Corrosion, Virus, EMP burst, Irradiation and Rupture are all blocked while a shield is active. Sear is also the only DoT that can tick while you are waiting for shields to drop.</p>
+        </details>
+        <details class="searchable">
+          <summary>Which statuses can actually kill?</summary>
+          <p><b>Sear, Virus, EMP burst, Irradiation and Rupture</b> can land the killing blow. <b>Corrosion cannot</b> — it will leave the target alive. Breach and Disruption deal no damage.</p>
+        </details>
+        <details class="searchable">
+          <summary>Does Breach boost all status damage?</summary>
+          <p>No. Breach boosts direct damage the most and barely affects most DoTs. <b>Rupture is the notable exception</b> — it gains a significant increase. Breach also increases EMP's burst damage.</p>
+        </details>
+        <details class="searchable">
+          <summary>Does Corrosion stacking refresh the duration?</summary>
+          <p>No. New stacks increase the existing debuff's damage but do not refresh the old stacks' timers. It ramps and then falls off unless you keep applying.</p>
+        </details>
+        <details class="searchable">
+          <summary>Does Rupture stacking increase its damage?</summary>
+          <p>No. Each stack adds <b>6 seconds</b> of duration. The first stack's hit damage determines the damage per tick; later, bigger hits do not raise it. Lead with your hardest hit.</p>
+        </details>
+        <details class="searchable">
+          <summary>Do “change projectile damage type” modules proc statuses?</summary>
+          <p>As of community testing in mid-2026, <b>no</b>. They do not apply the status on their own and do not trigger “if target has X” effects. Their value is synergy with reactor/aux modules that boost that damage type. This may change in future patches.</p>
+        </details>
+        <details class="searchable">
+          <summary>Do reactor status-damage modules affect on-foot weapons?</summary>
+          <p>Yes. Testers confirmed that Superior/Advanced reactor and generator modules boosting <b>Sear</b> and <b>Rupture</b> damage also increased on-foot status damage significantly. It is one of the best cross-system synergies in the game.</p>
+        </details>
+        <details class="searchable">
+          <summary>What is the best all-round status combo?</summary>
+          <p><b>Breach + Rupture</b> for single-target burst; <b>Sear + Firestorm</b> for packs; <b>Corrosion + Corroded Servos</b> for fast-firing weapons. If you can only remember one: Breach before Rupture.</p>
+        </details>
+        <details class="searchable">
+          <summary>Why does my shotgun Rupture feel weak?</summary>
+          <p>Rupture snapshots <b>per-pellet</b> damage. A point-blank blast hits with many small pellets, so the debuff becomes very long but ticks for very little. Use Rupture on slow, single-projectile weapons instead.</p>
+        </details>
+        <details class="searchable">
+          <summary>Is Disruption worth building around?</summary>
+          <p>Not yet. It has one known source (ship Static Reaction) and no clean public test. The in-game description is ambiguous. Treat it as a bonus, not a build.</p>
+        </details>
+        <details class="searchable">
+          <summary>Do statuses work the same on enemy ships?</summary>
+          <p>Mostly, with exceptions: EMP makes ships spin out but Corvettes ignore it; Irradiation interrupts Sniper Ship boosts but Corvettes and Missile Gunships ignore it. Breach + Rupture remains the strongest ship-killing status combo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" class="section search-scope">
+      <div class="section-head">
+        <p class="section-kicker">09 · Receipts</p>
+        <h2>Sources &amp; version</h2>
+        <p class="section-sub">Community research, wiki data and official patch notes. Jump Space is in Early Access — numbers move.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card searchable">
+          <h3>Primary research</h3>
+          <ul class="links">
+            <li><a href="https://www.reddit.com/r/JumpSpaceGame/comments/1vdbwy5/an_inpractice_and_indepth_look_of_how_status/" target="_blank" rel="noopener">“An In-practice and In-depth Look of How Status Effects work” — u/IcomefromTV (Aug 2026)</a><span>Testing of all eight statuses, stacking, shield interaction and damage numbers.</span></li>
+            <li><a href="https://www.reddit.com/r/JumpSpaceGame/comments/1ulj9s3/changes_projectile_damage_type_mods_ship_weapons/" target="_blank" rel="noopener">“Changes Projectile Damage Type Mods (Ship Weapons)” — u/Ephox_Veilios (Jul 2026)</a><span>Type-change modules, reactor damage boosts and the EMP shield siphon discussion.</span></li>
+          </ul>
+        </article>
+        <article class="card searchable">
+          <h3>Wiki &amp; official</h3>
+          <ul class="links">
+            <li><a href="https://jumpspace.wiki.gg/wiki/Weapons" target="_blank" rel="noopener">Jump Space Wiki (wiki.gg) — Weapons</a><span>Level-1 on-foot stats, rarities, max levels.</span></li>
+            <li><a href="https://jumpspace.wiki.gg/wiki/Modules" target="_blank" rel="noopener">Jump Space Wiki (wiki.gg) — Modules</a><span>Full on-foot and ship module lists used for the cheat sheet.</span></li>
+            <li><a href="https://jumpspace.fandom.com/wiki/Ship_Components" target="_blank" rel="noopener">Jump Space Fandom — Ship Components</a><span>Component categories and unlock sectors.</span></li>
+            <li><a href="https://store.steampowered.com/news/app/1757300" target="_blank" rel="noopener">Jump Space — official Steam news</a><span>Weapons Update, Anniversary patches, hotfixes and balance changes.</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Accuracy note</strong>
+        <p>This is a fan reference, not a datamine. Status values marked “≈” or “community-tested” come from player testing. Early Access patches change numbers frequently; the page was last verified against the Anniversary update era (v0.7.16.x) on <b>28 November 2026</b>. Not affiliated with Keepsake Games.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M8 31 24 8l16 23-16 9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="35" r="2.6" fill="var(--amber)"/></svg>
+      </div>
+      <p><b>JUMP SPACE FIELD REFERENCE</b></p>
+      <p class="fine">Fan-made. Status data community-tested. Game content © Keepsake Games.</p>
+      <p class="fine"><a href="#top">Back to top</a> · <a href="https://github.com/emenblade/jumpspace" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/emenblade/jumpspace/issues" target="_blank" rel="noopener">Report a correction</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="no-results" id="no-results" hidden>
+  <p><b>No matches.</b> Try “Sear”, “Rupture”, “shield”, “Javelin” or “EMP”.</p>
+  <button type="button" id="clear-search">Clear search</button>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
